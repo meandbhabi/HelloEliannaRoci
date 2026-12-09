@@ -98,7 +98,7 @@
   }
   .ch-no { font-size: 14px; font-weight: 600; color: var(--rose); }
   .ch-no span { color: var(--muted); font-weight: 500; }
-  .chapter h2 { margin-top: 6px; font-size: clamp(34px, 5vw, 56px); font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; text-wrap: balance; }
+  .chapter h2, .av-body h2 { margin-top: 6px; font-size: clamp(34px, 5vw, 56px); font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; text-wrap: balance; }
   .ch-text { margin-top: 12px; max-width: 640px; font-size: clamp(17px, 1.8vw, 20px); color: var(--muted); line-height: 1.45; }
   .ch-count { margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--muted); }
 
@@ -153,6 +153,69 @@
   .snap span small { display: block; font-size: 18px; color: var(--rose); }
   .eoann .soon { border-color: rgba(224,112,142,.5); background: rgba(255,255,255,.6); font-family: var(--hand); font-size: 24px; }
 
+  /* ---------- Album covers on the timeline ---------- */
+  .album {
+    all: unset; box-sizing: border-box; display: block; width: 100%; margin-top: 26px; cursor: pointer;
+    background: #fff; border-radius: 26px; overflow: hidden;
+    box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 24px 60px -32px rgba(42,29,23,.5);
+    transition: transform .4s var(--ease), box-shadow .4s;
+  }
+  .album:hover { transform: translateY(-4px); box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 34px 70px -32px rgba(224,112,142,.55); }
+  .album:focus-visible { outline: 3px solid var(--rose); outline-offset: 4px; }
+  .mosaic { display: grid; gap: 4px; height: clamp(230px, 36vw, 440px); grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 1fr 1fr; }
+  .mosaic > * { position: relative; overflow: hidden; background: #efe4d9; }
+  .mosaic img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+  .album:hover .mosaic img { transform: scale(1.03); }
+  .mosaic > :first-child { grid-row: span 2; }
+  .mosaic.m1 { grid-template-columns: 1fr; grid-template-rows: 1fr; }
+  .mosaic.m2 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; }
+  .mosaic.m2 > :first-child { grid-row: auto; }
+  .mosaic.m3 { grid-template-columns: 2fr 1fr; }
+  .mosaic.m4 > :nth-child(2) { grid-row: span 2; }
+  .mosaic .more { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(20,13,10,.45); color: #fff; font-size: clamp(20px, 2.6vw, 30px); font-weight: 600; }
+  .album-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 22px 18px; }
+  .album-foot span { font-size: 15px; color: var(--muted); white-space: nowrap; }
+  .album-foot strong { font-size: 16px; font-weight: 600; color: var(--rose); white-space: nowrap; }
+  /* Ate Eoann's cover: a little fan of her polaroids */
+  .album.fan { background: transparent; box-shadow: none; overflow: visible; }
+  .album.fan:hover { box-shadow: none; }
+  .fanbox { position: relative; height: clamp(250px, 32vw, 360px); }
+  .fanbox .pol { position: absolute; top: 50%; left: 50%; width: clamp(150px, 20vw, 230px); background: #fff; padding: 9px 9px 34px; border-radius: 3px;
+                 box-shadow: 0 2px 4px rgba(0,0,0,.05), 0 22px 36px -22px rgba(42,29,23,.6); transition: transform .5s var(--ease); }
+  .fanbox .pol img { width: 100%; aspect-ratio: 1; object-fit: cover; background: #efe4d9; }
+  .fanbox .pol:nth-child(1) { transform: translate(-115%, -50%) rotate(-9deg); }
+  .fanbox .pol:nth-child(2) { transform: translate(-50%, -54%) rotate(1deg); z-index: 2; }
+  .fanbox .pol:nth-child(3) { transform: translate(15%, -50%) rotate(8deg); }
+  .album.fan:hover .pol:nth-child(1) { transform: translate(-125%, -52%) rotate(-12deg); }
+  .album.fan:hover .pol:nth-child(3) { transform: translate(25%, -52%) rotate(11deg); }
+  .album.fan .album-foot { justify-content: center; gap: 18px; padding-top: 6px; }
+  .album.fan .album-foot strong { background: #fff; padding: 10px 20px; border-radius: 980px; box-shadow: 0 8px 20px -12px rgba(224,112,142,.6); }
+
+  /* ---------- Album view (full screen) ---------- */
+  .albumv { position: fixed; inset: 0; z-index: 80; background: var(--cream); overflow-y: auto; overscroll-behavior: contain;
+            opacity: 0; transform: translateY(24px); transition: opacity .35s ease, transform .45s var(--ease); }
+  .albumv.open { opacity: 1; transform: none; }
+  .albumv:focus { outline: none; }
+  .albumv.eoann { background: linear-gradient(160deg, #fff0f3, #fde4ea 50%, #fff3e2); }
+  .av-bar {
+    position: sticky; top: 0; z-index: 2; height: 56px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px;
+    padding: 0 max(4vw, 12px); background: rgba(251,245,238,.8); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .albumv.eoann .av-bar { background: rgba(253,232,236,.8); }
+  .av-back { all: unset; cursor: pointer; justify-self: start; font-size: 16px; font-weight: 500; color: var(--rose); padding: 10px 4px; white-space: nowrap; }
+  .av-back:focus-visible { outline: 2px solid var(--rose); border-radius: 8px; }
+  .av-title { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 52vw; }
+  .av-count { justify-self: end; font-size: 14px; color: var(--muted); white-space: nowrap; }
+  .av-body { width: min(1200px, 100%); margin: 0 auto; padding: clamp(28px, 5vw, 56px) max(5vw, 16px) 80px; }
+  .av-body .badge { margin-bottom: 16px; }
+  .av-next { margin: 50px auto 0; text-align: center; }
+  .av-next button { all: unset; cursor: pointer; display: inline-block; padding: 14px 24px; border-radius: 980px; background: #fff; font-size: 16px; font-weight: 600; color: var(--ink);
+                    box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 14px 34px -20px rgba(42,29,23,.5); }
+  .av-next button:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; }
+  .av-next small { display: block; font-size: 12px; font-weight: 600; color: var(--rose); margin-bottom: 2px; }
+  html.locked { overflow: hidden; }
+
   /* ---------- Footer ---------- */
   .closing { text-align: center; padding: clamp(60px, 9vw, 110px) max(5vw, 16px); }
   .closing h2 { font-size: clamp(36px, 6vw, 64px); font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; }
@@ -186,12 +249,21 @@
 
   @media (max-width: 600px) {
     :root { --rowh: 150px; }
+    .album { border-radius: 20px; }
+    .mosaic { height: 260px; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; }
+    .mosaic > :nth-child(n+4) { display: none; }
+    .mosaic.m4 > :nth-child(2) { grid-row: auto; }
+    .album-foot { padding: 14px 16px 16px; }
+    .fanbox .pol:nth-child(1) { transform: translate(-100%, -50%) rotate(-9deg); }
+    .fanbox .pol:nth-child(3) { transform: translate(0%, -50%) rotate(8deg); }
     .timeline::before { left: calc(max(5vw, 16px) + 6px); }
     .chapter { padding-left: 32px; }
     .chapter .dot { width: 14px; height: 14px; border-width: 4px; top: calc(clamp(36px, 6vw, 70px) + 5px); }
     .ph { border-radius: 10px; }
     .ph .t { font-size: 11px; padding: 3px 7px; left: 6px; bottom: 6px; }
     .eoann .book { border-radius: 26px; margin-left: -12px; }
+    .eoann .book::after { display: none; }
+    .album.fan .album-foot { flex-direction: column; gap: 10px; }
     .snaps { columns: 2; }
     .lb-prev, .lb-next { display: none; }
     .spec { min-width: 0; flex: 1 1 40%; padding: 12px 14px; }
@@ -233,6 +305,15 @@
   <p class="sign">Our family of four.</p>
   <small>Made with love for Elianna and Ate Eoann · Manila, Philippines · December 2026</small>
 </footer>
+
+<div class="albumv" id="albumv" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="avTitle" hidden>
+  <div class="av-bar">
+    <button class="av-back" id="avBack" type="button">‹ Timeline</button>
+    <span class="av-title" id="avTitle"></span>
+    <span class="av-count" id="avCount"></span>
+  </div>
+  <div class="av-body" id="avBody"></div>
+</div>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
   <figure>
@@ -288,7 +369,7 @@
   $("lbNext").onclick = e => { e.stopPropagation(); show(at + 1); };
   lb.addEventListener("click", e => { if (e.target === lb || e.target.tagName === "FIGURE") close(); });
   addEventListener("keydown", e => {
-    if (!lb.classList.contains("open")) return;
+    if (!lb.classList.contains("open")) { if (e.key === "Escape" && current) closeAlbum(); return; }
     if (e.key === "Escape") close();
     if (e.key === "ArrowLeft") show(at - 1);
     if (e.key === "ArrowRight") show(at + 1);
@@ -356,34 +437,80 @@
     $("summary").textContent = total ? `${plural(total, "photo")} across ${plural(chapters.length, "chapter")}` : "";
   }
 
-  /* ---------- Timeline ---------- */
-  function chapter(c, n, photos) {
-    const sec = el("section", "chapter reveal" + (c.style === "eoann" ? " eoann" : ""));
-    sec.id = c.id;
-    sec.append(el("span", "dot"));
-    const host = c.style === "eoann" ? el("div", "book") : sec;
-    if (host !== sec) sec.append(host);
+  /* ---------- Timeline: each chapter is an album ---------- */
+  const albums = [];     // { c, n, date, view }
+  let current = null, pushed = false;
 
-    const first = photos.map(p => parts(p.taken)).find(Boolean);
-    const date = c.date || (first ? fmtDay(first) : "");
+  function head(host, a) {
+    const { c, n, date } = a;
+    if (c.style === "eoann") host.append(el("p", "badge", "📷 Photographer: Ate Eoann"));
     const no = el("p", "ch-no", `Chapter ${n}`);
     if (date) no.append(el("span", "", ` · ${date}`));
-    if (c.style === "eoann") host.append(el("p", "badge", "📷 Photographer: Ate Eoann"));
     host.append(no);
     const h2 = el("h2");
     const m = /^(.*?)(\S+)$/.exec(c.title || "");
     if (c.style === "eoann" && m) { h2.append(m[1]); h2.append(el("span", "serif", m[2])); } else h2.textContent = c.title || "";
     host.append(h2);
     if (c.text) host.append(el("p", "ch-text", c.text));
-    if (photos.length) host.append(el("p", "ch-count", plural(photos.length, "photo")));
+  }
+  const thumbImg = (p, lazy) => {
+    const img = new Image(); img.src = p.thumb; img.alt = ""; img.decoding = "async";
+    if (lazy) img.loading = "lazy";
+    return img;
+  };
 
+  function chapter(c, n, photos) {
+    const first = photos.map(p => parts(p.taken)).find(Boolean);
     // "showTimes": false hides the clock times (handy when a camera's clock is wrong)
     const view = photos.map((p, i) => ({ ...p, taken: c.showTimes === false ? "" : p.taken, chapter: c.title, alt: p.caption || `${c.title}, photo ${i + 1}` }));
+    const a = { c, n, date: c.date || (first ? fmtDay(first) : ""), view };
+    albums.push(a);
+
+    const sec = el("section", "chapter reveal" + (c.style === "eoann" ? " eoann" : ""));
+    sec.id = c.id;
+    sec.append(el("span", "dot"));
+    const host = c.style === "eoann" ? el("div", "book") : sec;
+    if (host !== sec) sec.append(host);
+    head(host, a);
+
     if (!photos.length) {
       const s = el("div", "soon");
-      s.append(el("b", "", c.style === "eoann" ? "📷" : "💗"), c.style === "eoann" ? "Ate Eoann's photos are coming soon!" : "Photos coming soon");
+      s.append(el("b", "", c.style === "eoann" ? "📷" : "💗"), c.style === "eoann" ? "Ate Eoann's photos are coming soon!" : "Album coming soon");
       host.append(s);
-    } else if (c.style === "eoann") {
+      return sec;
+    }
+    const btn = el("button", "album" + (c.style === "eoann" ? " fan" : ""));
+    btn.type = "button";
+    btn.setAttribute("aria-label", `Open the album: ${c.title}, ${plural(photos.length, "photo")}`);
+    if (c.style === "eoann") {
+      const fan = el("div", "fanbox");
+      const pick = view.length >= 3 ? [view[0], view[Math.floor(view.length / 2)], view[view.length - 1]] : view;
+      pick.forEach(p => { const d = el("div", "pol"); d.append(thumbImg(p, true)); fan.append(d); });
+      btn.append(fan);
+    } else {
+      const k = Math.min(5, view.length);
+      const mo = el("div", "mosaic m" + k);
+      view.slice(0, k).forEach((p, i) => {
+        const cell = el("div"); cell.append(thumbImg(p, true));
+        const extra = view.length - k;
+        // the "+N" goes on the last tile that is visible (phones show 3 tiles)
+        if (extra > 0 && i === k - 1) cell.append(el("span", "more", `+${extra}`));
+        mo.append(cell);
+      });
+      btn.append(mo);
+    }
+    const foot = el("div", "album-foot");
+    foot.append(el("span", "", plural(photos.length, "photo")), el("strong", "", c.style === "eoann" ? "Open Ate Eoann's album →" : "Open album →"));
+    btn.append(foot);
+    btn.onclick = () => openAlbum(c.id, true);
+    host.append(btn);
+    return sec;
+  }
+
+  // The photos inside an album: justified rows, or polaroids for Ate Eoann
+  function photosOf(a) {
+    const { c, view } = a;
+    if (c.style === "eoann") {
       const g = el("div", "snaps");
       view.forEach((p, i) => {
         const b = el("button", "snap"); b.type = "button";
@@ -397,26 +524,86 @@
         b.onclick = () => open(view, i);
         g.append(b);
       });
-      host.append(g);
-    } else {
-      const g = el("div", "grid");
-      view.forEach((p, i) => {
-        const b = el("button", "ph"); b.type = "button";
-        b.style.setProperty("--r", (p.w / p.h).toFixed(4));
-        b.setAttribute("aria-label", "View " + p.alt);
-        const img = new Image(); img.src = p.thumb; img.alt = p.alt; img.loading = "lazy"; img.decoding = "async"; img.className = "wait";
-        const done = () => img.classList.remove("wait");
-        img.addEventListener("load", done, { once: true }); img.addEventListener("error", done, { once: true });
-        b.append(el("i"), img);
-        if (p.caption) b.append(el("span", "c", p.caption));
-        else { const tm = fmtTime(parts(p.taken)); if (tm) b.append(el("span", "t", tm)); }
-        b.onclick = () => open(view, i);
-        g.append(b);
-      });
-      host.append(g);
+      return g;
     }
-    return sec;
+    const g = el("div", "grid");
+    view.forEach((p, i) => {
+      const b = el("button", "ph"); b.type = "button";
+      b.style.setProperty("--r", (p.w / p.h).toFixed(4));
+      b.setAttribute("aria-label", "View " + p.alt);
+      const img = new Image(); img.src = p.thumb; img.alt = p.alt; img.loading = "lazy"; img.decoding = "async"; img.className = "wait";
+      const done = () => img.classList.remove("wait");
+      img.addEventListener("load", done, { once: true }); img.addEventListener("error", done, { once: true });
+      b.append(el("i"), img);
+      if (p.caption) b.append(el("span", "c", p.caption));
+      else { const tm = fmtTime(parts(p.taken)); if (tm) b.append(el("span", "t", tm)); }
+      b.onclick = () => open(view, i);
+      g.append(b);
+    });
+    return g;
   }
+
+  /* ---------- Album view: opens full screen, with its own link (#album-<chapter>) ---------- */
+  const av = $("albumv"), avBody = $("avBody");
+  let opener = null;
+  function render(a) {
+    const { c, view } = a;
+    av.classList.toggle("eoann", c.style === "eoann");
+    $("avTitle").textContent = c.title;
+    $("avCount").textContent = plural(view.length, "photo");
+    avBody.textContent = "";
+    head(avBody, a);
+    avBody.append(photosOf(a));
+    // a gentle "next album" at the end
+    const i = albums.indexOf(a);
+    const next = albums.slice(i + 1).find(x => x.view.length);
+    if (next) {
+      const w = el("div", "av-next"), b = el("button");
+      b.type = "button";
+      b.append(el("small", "", `Next · Chapter ${next.n}`), next.c.title + " →");
+      b.onclick = () => openAlbum(next.c.id, false);
+      w.append(b); avBody.append(w);
+    }
+    av.scrollTop = 0;
+  }
+  function openAlbum(id, fromClick) {
+    const a = albums.find(x => x.c.id === id && x.view.length);
+    if (!a) return;
+    if (!current) opener = document.activeElement;
+    current = a;
+    render(a);
+    av.hidden = false;
+    document.documentElement.classList.add("locked");
+    requestAnimationFrame(() => av.classList.add("open"));
+    av.focus({ preventScroll: true });
+    const h = "#album-" + id;
+    if (location.hash !== h) {
+      if (fromClick && !pushed) { pushed = true; location.hash = h; }   // back button / swipe-back closes it
+      else history.replaceState(null, "", h);
+    }
+  }
+  function hideAlbum() {
+    if (!current) return;
+    const id = current.c.id;
+    current = null;
+    av.classList.remove("open");
+    document.documentElement.classList.remove("locked");
+    setTimeout(() => { if (!current) av.hidden = true; }, 350);
+    const sec = document.getElementById(id);
+    if (opener && opener !== document.body && document.contains(opener)) opener.focus({ preventScroll: true });
+    else if (sec) sec.scrollIntoView({ block: "start" });
+  }
+  function closeAlbum() {
+    if (pushed) { pushed = false; history.back(); return; }   // route() then hides it
+    history.replaceState(null, "", location.pathname + location.search);
+    hideAlbum();
+  }
+  function route() {
+    const m = /^#album-(.+)$/.exec(location.hash);
+    if (m) { if (!current || current.c.id !== m[1]) openAlbum(m[1], false); }
+    else { pushed = false; hideAlbum(); }
+  }
+  $("avBack").onclick = closeAlbum;
 
   function chips(chapters) {
     const bar = $("chips");
@@ -444,9 +631,11 @@
     const tl = $("timeline");
     chapters.forEach((c, i) => tl.append(chapter(c, i + 1, photos[c.id] || [])));
     chips(chapters);
+    addEventListener("hashchange", route);
     const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); rio.unobserve(e.target); } }), { threshold: .05 });
     document.querySelectorAll(".reveal").forEach(r => rio.observe(r));
-    if (location.hash.length > 1) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+    if (location.hash.startsWith("#album-")) route();
+    else if (location.hash.length > 1) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
   }
   start();
 }
