@@ -57,6 +57,10 @@ def main():
     (OUT / ".nojekyll").write_text("")
 
     data, problems = {}, []
+    loose = [p.name for p in (ROOT / "photos").glob("*") if p.is_file() and p.suffix.lower() in EXTS]
+    if loose:
+        print("::warning::%d photo(s) are loose in photos/ and not in any album; move them into a chapter folder: %s"
+              % (len(loose), ", ".join(sorted(loose))))
     for ch in chapters:
         cid = ch["id"]
         src_dir, out_dir = ROOT / "photos" / cid, OUT / "photos" / cid
