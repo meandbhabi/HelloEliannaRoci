@@ -5,7 +5,7 @@
     "bornTime": "",
     "weight": "",
     "length": "",
-    "cover": "",
+    "cover": "04-by-ate-eoann/1000092227.jpg",
     "tagline": "Our family of four, one day at a time.",
     "wishesUrl": "https://meandbhabi.github.io/BhabiERSB_CountDown2026/#share",
     "journeyUrl": "https://meandbhabi.github.io/BhabiERSB_CountDown2026/"
@@ -38,7 +38,17 @@
       "title": "Through Ate Eoann's eyes",
       "date": "",
       "text": "Every photo here was taken by Ate Eoann herself, on the day she met her little sister.",
-      "captions": {}
+      "showTimes": false,
+      "captions": {
+        "1000092211.jpg": "Ate Eoann & Elianna 💗",
+        "1000092233.jpg": "Selfie time! 📸",
+        "1000092244.jpg": "Another selfie! 📸"
+      },
+      "turn": {
+        "1000092224.jpg": "left",
+        "1000092218.jpg": "right",
+        "1000092213.jpg": "left"
+      }
     },
     {
       "id": "05-day2-visits",
