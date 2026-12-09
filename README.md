@@ -15,7 +15,7 @@ Live page (once GitHub Pages is on): https://meandbhabi.github.io/HelloEliannaRo
    | `01-delivery` | The delivery |
    | `02-day0-room-in` | Day 0 · Room-in and family visits |
    | `03-meeting-ate-eoann` | First moments with Ate Eoann |
-   | `04-by-ate-eoann` | Through Ate Eoann's eyes (photos she took) |
+   | `04-by-ate-eoann` | Ate Eoann's special coverage (photos she took; its own section after the timeline, listed under "specials" in chapters.json) |
    | `05-day2-visits` | Day 2 · Visits |
    | `06-day3-visits` | Day 3 · Visits |
    | `07-going-home` | Going home |

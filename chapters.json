@@ -33,24 +33,6 @@
       "captions": {}
     },
     {
-      "id": "04-by-ate-eoann",
-      "style": "eoann",
-      "title": "Through Ate Eoann's eyes",
-      "date": "",
-      "text": "Every photo here was taken by Ate Eoann herself, on the day she met her little sister.",
-      "showTimes": false,
-      "captions": {
-        "1000092211.jpg": "Ate Eoann & Elianna 💗",
-        "1000092233.jpg": "Selfie time! 📸",
-        "1000092244.jpg": "Another selfie! 📸"
-      },
-      "turn": {
-        "1000092224.jpg": "left",
-        "1000092218.jpg": "right",
-        "1000092213.jpg": "left"
-      }
-    },
-    {
       "id": "05-day2-visits",
       "title": "Day 2 · Visits",
       "date": "",
@@ -70,6 +52,27 @@
       "date": "",
       "text": "Our family of four, heading home together.",
       "captions": {}
+    }
+  ],
+  "specials": [
+    {
+      "id": "04-by-ate-eoann",
+      "style": "eoann",
+      "title": "Through Ate Eoann's eyes",
+      "date": "",
+      "text": "Every photo here was taken by Ate Eoann herself, on the day she met her little sister.",
+      "showTimes": false,
+      "captions": {
+        "1000092211.jpg": "Ate Eoann & Elianna 💗",
+        "1000092233.jpg": "Selfie time! 📸",
+        "1000092244.jpg": "Another selfie! 📸"
+      },
+      "turn": {
+        "1000092224.jpg": "left",
+        "1000092218.jpg": "right",
+        "1000092213.jpg": "left"
+      },
+      "label": "Special coverage"
     }
   ]
 }

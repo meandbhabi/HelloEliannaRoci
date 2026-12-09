@@ -48,7 +48,8 @@ def save(img, path, edge, quality):
 
 
 def main():
-    chapters = json.loads((ROOT / "chapters.json").read_text(encoding="utf-8"))["chapters"]
+    cfg = json.loads((ROOT / "chapters.json").read_text(encoding="utf-8"))
+    chapters = cfg.get("chapters", []) + cfg.get("specials", [])   # specials sit outside the timeline
     if OUT.exists():
         shutil.rmtree(OUT)
     (OUT / "data").mkdir(parents=True)

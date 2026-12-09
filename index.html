@@ -98,7 +98,7 @@
   }
   .ch-no { font-size: 14px; font-weight: 600; color: var(--rose); }
   .ch-no span { color: var(--muted); font-weight: 500; }
-  .chapter h2, .av-body h2 { margin-top: 6px; font-size: clamp(34px, 5vw, 56px); font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; text-wrap: balance; }
+  .chapter h2, .special h2, .av-body h2 { margin-top: 6px; font-size: clamp(34px, 5vw, 56px); font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; text-wrap: balance; }
   .ch-text { margin-top: 12px; max-width: 640px; font-size: clamp(17px, 1.8vw, 20px); color: var(--muted); line-height: 1.45; }
   .ch-count { margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--muted); }
 
@@ -124,8 +124,18 @@
   }
   .soon b { display: block; font-size: 34px; margin-bottom: 6px; }
 
-  /* ---------- Ate Eoann's own chapter ---------- */
-  .chapter.eoann .dot { border-color: var(--gold); }
+  /* ---------- Special coverage: Ate Eoann's own section, outside the timeline ---------- */
+  .specials { width: min(1200px, 100%); margin: 0 auto; padding: clamp(40px, 7vw, 90px) max(5vw, 16px) 0; }
+  .special-intro { text-align: center; margin-bottom: clamp(18px, 3vw, 30px); }
+  .special-intro p { font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+  .special-intro p::before, .special-intro p::after { content: ""; display: inline-block; width: 34px; height: 1px; background: currentColor; vertical-align: middle; margin: 0 12px; opacity: .6; }
+  .special .book { margin-top: 0; }
+  .special { scroll-margin-top: 70px; }
+  .special-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 10px 18px; border-radius: 980px; text-decoration: none;
+                  background: #fff; color: var(--rose); font-weight: 600; font-size: 15px; box-shadow: 0 10px 26px -16px rgba(224,112,142,.8); transition: transform .3s var(--ease); }
+  .special-link:hover { transform: translateY(-2px); }
+  .chips a.sp { border-color: rgba(232,180,106,.6); background: #fff8ec; }
+  .chips a.sp.on { background: var(--gold); border-color: var(--gold); color: #fff; }
   .eoann .book {
     margin-top: 6px; border-radius: 36px; padding: clamp(26px, 4vw, 48px);
     background: linear-gradient(160deg, #fff0f3, #fde4ea 60%, #fff3e2);
@@ -261,7 +271,7 @@
     .chapter .dot { width: 14px; height: 14px; border-width: 4px; top: calc(clamp(36px, 6vw, 70px) + 5px); }
     .ph { border-radius: 10px; }
     .ph .t { font-size: 11px; padding: 3px 7px; left: 6px; bottom: 6px; }
-    .eoann .book { border-radius: 26px; margin-left: -12px; }
+    .eoann .book { border-radius: 26px; }
     .eoann .book::after { display: none; }
     .album.fan .album-foot { flex-direction: column; gap: 10px; }
     .snaps { columns: 2; }
@@ -290,9 +300,12 @@
   <div class="specs" id="specs"></div>
   <div class="cover empty" id="cover"><div><b>🎀</b>Her first photo is on its way</div></div>
   <p class="summary" id="summary"></p>
+  <div id="specialLinks"></div>
 </header>
 
 <main class="timeline" id="timeline" aria-label="Her first days, chapter by chapter"></main>
+
+<div class="specials" id="specials"></div>
 
 <section class="closing">
   <h2>Welcome her <span class="serif">to the world.</span></h2>
@@ -383,7 +396,7 @@
   });
 
   /* ---------- Hero ---------- */
-  function hero(site, data, chapters) {
+  function hero(site, data, chapters, specials) {
     const name = site.name || "Elianna Roci";
     $("heroName").textContent = name + ".";
     document.title = "Hello, " + name;
@@ -435,6 +448,12 @@
     }
     const total = chapters.reduce((n, c) => n + (data[c.id] || []).length, 0);
     $("summary").textContent = total ? `${plural(total, "photo")} across ${plural(chapters.length, "chapter")}` : "";
+    // a teaser for each special section
+    specials.forEach(c => {
+      const a = el("a", "special-link", c.style === "eoann" ? "📷 Plus: Ate Eoann's special coverage →" : `✨ Plus: ${c.title} →`);
+      a.href = "#" + c.id;
+      $("specialLinks").append(a);
+    });
   }
 
   /* ---------- Timeline: each chapter is an album ---------- */
@@ -444,7 +463,7 @@
   function head(host, a) {
     const { c, n, date } = a;
     if (c.style === "eoann") host.append(el("p", "badge", "📷 Photographer: Ate Eoann"));
-    const no = el("p", "ch-no", `Chapter ${n}`);
+    const no = el("p", "ch-no", n ? `Chapter ${n}` : (c.label || "Special coverage"));
     if (date) no.append(el("span", "", ` · ${date}`));
     host.append(no);
     const h2 = el("h2");
@@ -466,9 +485,9 @@
     const a = { c, n, date: c.date || (first ? fmtDay(first) : ""), view };
     albums.push(a);
 
-    const sec = el("section", "chapter reveal" + (c.style === "eoann" ? " eoann" : ""));
+    const sec = el("section", (n ? "chapter" : "special") + " reveal" + (c.style === "eoann" ? " eoann" : ""));
     sec.id = c.id;
-    sec.append(el("span", "dot"));
+    if (n) sec.append(el("span", "dot"));
     const host = c.style === "eoann" ? el("div", "book") : sec;
     if (host !== sec) sec.append(host);
     head(host, a);
@@ -556,7 +575,7 @@
     avBody.append(photosOf(a));
     // a gentle "next album" at the end
     const i = albums.indexOf(a);
-    const next = albums.slice(i + 1).find(x => x.view.length);
+    const next = a.n ? albums.slice(i + 1).find(x => x.view.length && x.n) : null;
     if (next) {
       const w = el("div", "av-next"), b = el("button");
       b.type = "button";
@@ -605,11 +624,16 @@
   }
   $("avBack").onclick = closeAlbum;
 
-  function chips(chapters) {
+  function chips(chapters, specials) {
     const bar = $("chips");
     chapters.forEach((c, i) => {
       const a = el("a"); a.href = "#" + c.id;
       a.append(el("b", "", String(i + 1)), c.title);
+      bar.append(a);
+    });
+    specials.forEach(c => {
+      const a = el("a", "sp"); a.href = "#" + c.id;
+      a.append(el("b", "", c.style === "eoann" ? "📷" : "✨"), c.style === "eoann" ? "Ate Eoann's special" : c.title);
       bar.append(a);
     });
     const links = [...bar.children];
@@ -621,16 +645,22 @@
         if (on) bar.scrollTo({ left: on.offsetLeft - 16, behavior: "smooth" });
       });
     }, { rootMargin: "-40% 0px -55% 0px" });
-    document.querySelectorAll(".chapter").forEach(s => io.observe(s));
+    document.querySelectorAll(".chapter, .special").forEach(s => io.observe(s));
   }
 
   async function start() {
     const [cfg, data] = await Promise.all([getJSON("chapters.json"), getJSON("data/photos.json")]);
-    const site = (cfg && cfg.site) || {}, chapters = (cfg && cfg.chapters) || [], photos = data || {};
-    hero(site, photos, chapters);
+    const site = (cfg && cfg.site) || {}, chapters = (cfg && cfg.chapters) || [], specials = (cfg && cfg.specials) || [], photos = data || {};
+    hero(site, photos, chapters, specials);
     const tl = $("timeline");
     chapters.forEach((c, i) => tl.append(chapter(c, i + 1, photos[c.id] || [])));
-    chips(chapters);
+    const sp = $("specials");
+    specials.forEach(c => {
+      const intro = el("div", "special-intro reveal");
+      intro.append(el("p", "", "✨ " + (c.label || "Special coverage") + " ✨"));
+      sp.append(intro, chapter(c, 0, photos[c.id] || []));
+    });
+    chips(chapters, specials);
     addEventListener("hashchange", route);
     const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); rio.unobserve(e.target); } }), { threshold: .05 });
     document.querySelectorAll(".reveal").forEach(r => rio.observe(r));
