@@ -1,0 +1,65 @@
+{
+  "site": {
+    "name": "Elianna Roci",
+    "born": "2026-12-08",
+    "bornTime": "",
+    "weight": "",
+    "length": "",
+    "cover": "",
+    "tagline": "Our family of four, one day at a time.",
+    "wishesUrl": "https://meandbhabi.github.io/BhabiERSB_CountDown2026/#share",
+    "journeyUrl": "https://meandbhabi.github.io/BhabiERSB_CountDown2026/"
+  },
+  "chapters": [
+    {
+      "id": "01-delivery",
+      "title": "The delivery",
+      "date": "Tuesday, December 8",
+      "text": "The moment we had waited nine months for. Hello, Elianna.",
+      "captions": {}
+    },
+    {
+      "id": "02-day0-room-in",
+      "title": "Day 0 · Room-in",
+      "date": "Tuesday, December 8",
+      "text": "Her first hours with us: cuddles, first feeds, and the first family visits.",
+      "captions": {}
+    },
+    {
+      "id": "03-meeting-ate-eoann",
+      "title": "First moments with Ate Eoann",
+      "date": "",
+      "text": "The moment two sisters met for the very first time.",
+      "captions": {}
+    },
+    {
+      "id": "04-by-ate-eoann",
+      "style": "eoann",
+      "title": "Through Ate Eoann's eyes",
+      "date": "",
+      "text": "Every photo here was taken by Ate Eoann herself, on the day she met her little sister.",
+      "captions": {}
+    },
+    {
+      "id": "05-day2-visits",
+      "title": "Day 2 · Visits",
+      "date": "",
+      "text": "More family, more cuddles, more love.",
+      "captions": {}
+    },
+    {
+      "id": "06-day3-visits",
+      "title": "Day 3 · Visits",
+      "date": "",
+      "text": "",
+      "captions": {}
+    },
+    {
+      "id": "07-going-home",
+      "title": "Going home",
+      "date": "",
+      "text": "Our family of four, heading home together.",
+      "captions": {}
+    }
+  ]
+}

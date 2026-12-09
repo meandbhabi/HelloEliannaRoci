@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hello, Elianna Roci</title>
+<meta name="description" content="Elianna Roci's first days, chapter by chapter.">
+<meta name="theme-color" content="#fbf5ee">
+<meta name="color-scheme" content="only light">
+<meta property="og:title" content="Hello, Elianna Roci 💗">
+<meta property="og:description" content="Our family of four, one day at a time.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎀</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Same family as the countdown page: warm cream, rose, Fraunces italics, Apple-style system type.
+     IDEA: a family photo album told as a timeline of chapters, with Ate Eoann's own pages in between. */
+  :root {
+    --cream: #fbf5ee; --paper: #fffaf4; --ink: #2a1d17; --muted: #7a6a60;
+    --rose: #e0708e; --blush: #f4b6c2; --gold: #e8b46a; --pinkband: #fde8ec;
+    --hairline: rgba(42,29,23,.1);
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+    --hand: "Caveat", "Bradley Hand", "Segoe Print", cursive;
+    --ease: cubic-bezier(.2,.8,.2,1);
+    --rowh: 250px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 110px; background: var(--cream); color-scheme: only light; }
+  body { font-family: var(--sans); background: var(--cream); color: var(--ink); -webkit-font-smoothing: antialiased; letter-spacing: -0.015em; overflow-x: clip; }
+  img { display: block; max-width: 100%; }
+  [hidden] { display: none !important; }
+  .serif { font-family: var(--serif); font-weight: 400; font-style: italic; letter-spacing: -0.02em; }
+  a { color: inherit; }
+
+  /* ---------- Nav + chapter chips ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 50; height: 52px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 0 max(5vw, 16px);
+    background: rgba(251,245,238,.78); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--hairline); font-size: 14px;
+  }
+  nav .brand { font-weight: 600; text-decoration: none; white-space: nowrap; }
+  nav .wish-link { color: var(--rose); font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .chips {
+    position: sticky; top: 52px; z-index: 45; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+    padding: 10px max(5vw, 16px); background: rgba(251,245,238,.86);
+    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-bottom: 1px solid var(--hairline);
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips a {
+    flex: none; text-decoration: none; font-size: 14px; font-weight: 500; white-space: nowrap;
+    padding: 8px 14px; border-radius: 980px; background: #fff; border: 1px solid var(--hairline); color: var(--muted);
+    transition: background .25s, color .25s, border-color .25s;
+  }
+  .chips a b { color: var(--rose); font-weight: 600; margin-right: 6px; }
+  .chips a.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .chips a.on b { color: var(--blush); }
+
+  /* ---------- Hero ---------- */
+  .hero { text-align: center; padding: clamp(56px, 9vw, 110px) max(5vw, 16px) clamp(40px, 6vw, 70px); position: relative; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: -30% -10% auto; height: 120%; z-index: -1;
+    background: radial-gradient(closest-side, rgba(244,182,194,.55), transparent 70%) 20% 30% / 60% 70% no-repeat,
+                radial-gradient(closest-side, rgba(232,180,106,.32), transparent 70%) 85% 10% / 50% 60% no-repeat;
+  }
+  .eyebrow { font-size: clamp(15px, 1.6vw, 19px); font-weight: 600; color: var(--rose); }
+  h1 { margin-top: 12px; font-size: clamp(54px, 10vw, 124px); font-weight: 700; line-height: 1; letter-spacing: -0.045em; text-wrap: balance; }
+  h1 .serif { display: block; font-weight: 400; color: var(--rose); }
+  .tagline { margin: 22px auto 0; max-width: 640px; font-size: clamp(19px, 2.2vw, 26px); font-weight: 500; color: var(--muted); line-height: 1.3; }
+  .specs { margin: 34px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .spec { background: #fff; border-radius: 20px; padding: 14px 22px; min-width: 130px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 16px 40px -24px rgba(42,29,23,.4); }
+  .spec span { display: block; font-size: 12px; font-weight: 600; color: var(--muted); }
+  .spec strong { display: block; margin-top: 2px; font-size: clamp(20px, 2.4vw, 26px); font-weight: 700; letter-spacing: -0.03em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .spec.age strong { color: var(--rose); }
+  .cover { margin: clamp(40px, 6vw, 70px) auto 0; width: min(760px, 100%); background: #fff; padding: 14px 14px 0; border-radius: 6px; transform: rotate(-1deg);
+           box-shadow: 0 2px 4px rgba(0,0,0,.05), 0 40px 80px -40px rgba(42,29,23,.55); }
+  .cover img { width: 100%; max-height: 70vh; object-fit: cover; border-radius: 2px; background: #f1e6dc; cursor: zoom-in; }
+  .cover p { font-family: var(--hand); font-size: clamp(24px, 3vw, 32px); padding: 12px 0 16px; color: var(--ink); }
+  .cover.empty { display: grid; place-items: center; aspect-ratio: 4 / 3; padding: 14px; }
+  .cover.empty div { width: 100%; height: 100%; display: grid; place-items: center; align-content: center; gap: 10px; border-radius: 2px;
+                     background: radial-gradient(circle at 50% 40%, #fff3f5, #f8dde3); color: var(--muted); font-size: 16px; }
+  .cover.empty div b { font-size: 64px; line-height: 1; }
+  .summary { margin-top: 28px; font-size: 15px; color: var(--muted); }
+
+  /* ---------- Timeline ---------- */
+  .timeline { width: min(1200px, 100%); margin: 0 auto; padding: 20px max(5vw, 16px) 40px; position: relative; }
+  .timeline::before {
+    content: ""; position: absolute; top: 40px; bottom: 60px; left: calc(max(5vw, 16px) + 9px); width: 2px; border-radius: 2px;
+    background: linear-gradient(var(--blush), var(--gold) 50%, var(--blush));
+  }
+  .chapter { position: relative; padding: clamp(36px, 6vw, 70px) 0 0 48px; }
+  .chapter .dot {
+    position: absolute; left: 0; top: calc(clamp(36px, 6vw, 70px) + 4px); width: 20px; height: 20px; border-radius: 50%;
+    background: #fff; border: 5px solid var(--rose); box-shadow: 0 0 0 6px var(--cream);
+  }
+  .ch-no { font-size: 14px; font-weight: 600; color: var(--rose); }
+  .ch-no span { color: var(--muted); font-weight: 500; }
+  .chapter h2 { margin-top: 6px; font-size: clamp(34px, 5vw, 56px); font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; text-wrap: balance; }
+  .ch-text { margin-top: 12px; max-width: 640px; font-size: clamp(17px, 1.8vw, 20px); color: var(--muted); line-height: 1.45; }
+  .ch-count { margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--muted); }
+
+  /* Justified photo rows: each photo grows in proportion to its shape so rows end flush */
+  .grid { margin-top: 26px; display: flex; flex-wrap: wrap; gap: clamp(6px, .8vw, 10px); }
+  .grid::after { content: ""; flex-grow: 999; }
+  .ph {
+    all: unset; box-sizing: border-box; position: relative; overflow: hidden; cursor: zoom-in; border-radius: 14px;
+    flex-grow: calc(var(--r) * 100); width: calc(var(--r) * var(--rowh)); background: #efe4d9;
+  }
+  .ph i { display: block; padding-bottom: calc(100% / var(--r)); }
+  .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease), opacity .6s; }
+  .ph img.wait { opacity: 0; }
+  .ph:hover img { transform: scale(1.04); }
+  .ph:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; }
+  .ph .t, .ph .c { position: absolute; left: 8px; bottom: 8px; font-size: 12px; font-weight: 600; color: #fff; padding: 4px 9px; border-radius: 980px;
+                   background: rgba(20,13,10,.45); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); white-space: nowrap; }
+  .ph .c { left: 0; right: 0; bottom: 0; border-radius: 0; padding: 28px 12px 10px; white-space: normal; font-weight: 500; font-size: 14px; line-height: 1.3;
+           background: linear-gradient(transparent, rgba(20,13,10,.7)); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .soon {
+    margin-top: 26px; border: 2px dashed rgba(224,112,142,.35); border-radius: 22px; padding: clamp(30px, 5vw, 50px) 20px; text-align: center;
+    color: var(--muted); font-size: 16px; background: rgba(255,255,255,.5);
+  }
+  .soon b { display: block; font-size: 34px; margin-bottom: 6px; }
+
+  /* ---------- Ate Eoann's own chapter ---------- */
+  .chapter.eoann .dot { border-color: var(--gold); }
+  .eoann .book {
+    margin-top: 6px; border-radius: 36px; padding: clamp(26px, 4vw, 48px);
+    background: linear-gradient(160deg, #fff0f3, #fde4ea 60%, #fff3e2);
+    box-shadow: inset 0 0 0 1px rgba(224,112,142,.15);
+    position: relative; overflow: hidden;
+  }
+  .eoann .book::after { content: "⭐ ✨ 💗"; position: absolute; right: clamp(16px, 3vw, 34px); top: clamp(16px, 3vw, 30px); font-size: 22px; letter-spacing: 6px; opacity: .8; }
+  .eoann .badge {
+    display: inline-flex; align-items: center; gap: 8px; font-family: var(--hand); font-size: 26px; font-weight: 700; color: var(--rose);
+    background: #fff; padding: 4px 16px 6px; border-radius: 980px; transform: rotate(-2deg); box-shadow: 0 8px 20px -12px rgba(224,112,142,.6);
+    margin-bottom: 16px;
+  }
+  .eoann h2 { margin-top: 16px; }
+  .eoann h2 .serif { color: var(--rose); }
+  .snaps { margin-top: 30px; columns: 4 200px; column-gap: clamp(14px, 2vw, 24px); }
+  .snap {
+    all: unset; box-sizing: border-box; display: block; width: 100%; break-inside: avoid; margin: 0 0 clamp(18px, 2.4vw, 28px); cursor: zoom-in;
+    background: #fff; padding: 10px 10px 0; border-radius: 3px; transform: rotate(var(--tilt, 0deg));
+    box-shadow: 0 2px 4px rgba(0,0,0,.05), 0 20px 34px -22px rgba(42,29,23,.6); transition: transform .35s var(--ease);
+  }
+  .snap:hover { transform: rotate(0) translateY(-4px) scale(1.02); }
+  .snap:focus-visible { outline: 3px solid var(--rose); outline-offset: 4px; }
+  .snap img { width: 100%; height: auto; background: #efe4d9; }
+  .snap span { display: block; padding: 8px 4px 12px; font-family: var(--hand); font-size: 22px; line-height: 1.1; color: var(--ink); }
+  .snap span small { display: block; font-size: 18px; color: var(--rose); }
+  .eoann .soon { border-color: rgba(224,112,142,.5); background: rgba(255,255,255,.6); font-family: var(--hand); font-size: 24px; }
+
+  /* ---------- Footer ---------- */
+  .closing { text-align: center; padding: clamp(60px, 9vw, 110px) max(5vw, 16px); }
+  .closing h2 { font-size: clamp(36px, 6vw, 64px); font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; }
+  .closing p { margin: 16px auto 0; max-width: 560px; font-size: 19px; color: var(--muted); line-height: 1.4; }
+  .btn { display: inline-block; margin-top: 30px; padding: 16px 30px; border-radius: 980px; background: var(--rose); color: #fff; font-size: 17px; font-weight: 500; text-decoration: none; transition: background .2s, transform .15s; }
+  .btn:hover { background: #d35d7d; }
+  .btn:active { transform: scale(.96); }
+  .closing .alt { display: block; margin-top: 18px; font-size: 15px; color: var(--rose); font-weight: 600; text-decoration: none; }
+  footer { background: #140d0a; color: #b9a79a; text-align: center; padding: 70px 16px 56px; }
+  footer .sign { font-family: var(--serif); font-style: italic; font-size: clamp(26px, 4vw, 40px); color: #f7ede4; }
+  footer small { display: block; margin-top: 14px; font-size: 12px; }
+
+  /* ---------- Lightbox ---------- */
+  .lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(20,13,10,.95); display: flex; align-items: center; justify-content: center;
+              opacity: 0; pointer-events: none; transition: opacity .3s ease; }
+  .lightbox.open { opacity: 1; pointer-events: auto; }
+  .lightbox figure { display: flex; flex-direction: column; align-items: center; max-width: calc(100vw - 24px); }
+  .lightbox img { max-width: calc(100vw - 24px); max-height: calc(100vh - 150px); border-radius: 12px; box-shadow: 0 30px 100px rgba(0,0,0,.6); }
+  .lb-cap { margin-top: 14px; text-align: center; color: #f7ede4; font-size: 16px; line-height: 1.4; max-width: 640px; }
+  .lb-cap .h { display: block; font-family: var(--hand); font-size: 26px; }
+  .lb-cap small { display: block; margin-top: 4px; font-size: 13px; color: #b9a79a; }
+  .lb-btn { position: absolute; width: 48px; height: 48px; border-radius: 50%; border: 0; cursor: pointer; font-size: 22px; color: #fff; background: rgba(255,255,255,.14); }
+  .lb-btn:hover { background: rgba(255,255,255,.26); }
+  .lb-btn:focus-visible { outline: 3px solid var(--blush); outline-offset: 2px; }
+  .lb-close { top: 16px; right: 16px; }
+  .lb-prev { left: 16px; top: 50%; margin-top: -24px; }
+  .lb-next { right: 16px; top: 50%; margin-top: -24px; }
+
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .9s ease, transform .9s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 600px) {
+    :root { --rowh: 150px; }
+    .timeline::before { left: calc(max(5vw, 16px) + 6px); }
+    .chapter { padding-left: 32px; }
+    .chapter .dot { width: 14px; height: 14px; border-width: 4px; top: calc(clamp(36px, 6vw, 70px) + 5px); }
+    .ph { border-radius: 10px; }
+    .ph .t { font-size: 11px; padding: 3px 7px; left: 6px; bottom: 6px; }
+    .eoann .book { border-radius: 26px; margin-left: -12px; }
+    .snaps { columns: 2; }
+    .lb-prev, .lb-next { display: none; }
+    .spec { min-width: 0; flex: 1 1 40%; padding: 12px 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="#top">🎀 Elianna Roci</a>
+  <a class="wish-link" id="wishLink" href="#">Leave a wish 💌</a>
+</nav>
+<div class="chips" id="chips" aria-label="Chapters"></div>
+
+<header class="hero" id="top">
+  <p class="eyebrow" id="bornLine">Born Tuesday, December 8, 2026</p>
+  <h1>Hello, <span class="serif" id="heroName">Elianna Roci.</span></h1>
+  <p class="tagline" id="tagline">Our family of four, one day at a time.</p>
+  <div class="specs" id="specs"></div>
+  <div class="cover empty" id="cover"><div><b>🎀</b>Her first photo is on its way</div></div>
+  <p class="summary" id="summary"></p>
+</header>
+
+<main class="timeline" id="timeline" aria-label="Her first days, chapter by chapter"></main>
+
+<section class="closing">
+  <h2>Welcome her <span class="serif">to the world.</span></h2>
+  <p>Leave Elianna a wish, a photo, or both. They go up on the wall of love alongside everyone else's.</p>
+  <a class="btn" id="wishBtn" href="#">Leave a wish 💌</a>
+  <a class="alt" id="journeyLink" href="#">Revisit the countdown and the journey to her →</a>
+</section>
+
+<footer>
+  <p class="sign">Our family of four.</p>
+  <small>Made with love for Elianna and Ate Eoann · Manila, Philippines · December 2026</small>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <figure>
+    <img id="lbImg" alt="">
+    <figcaption class="lb-cap" id="lbCap"></figcaption>
+  </figure>
+  <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Close">✕</button>
+  <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Previous photo">‹</button>
+  <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Next photo">›</button>
+</div>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+
+  // "2026-12-08T18:42:05" (camera clock) → parts, without any time-zone shifting
+  function parts(s) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec(s || "");
+    if (!m) return null;
+    const [y, mo, d] = [+m[1], +m[2], +m[3]];
+    return { y, mo, d, h: m[4] == null ? null : +m[4], mi: m[5] == null ? null : +m[5], dow: new Date(Date.UTC(y, mo - 1, d)).getUTCDay() };
+  }
+  const fmtDay = p => `${DAYS[p.dow]}, ${MONTHS[p.mo - 1]} ${p.d}`;
+  const fmtTime = p => p && p.h != null ? `${(p.h % 12) || 12}:${String(p.mi).padStart(2, "0")} ${p.h < 12 ? "AM" : "PM"}` : "";
+  const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+
+  async function getJSON(url) {
+    try { const r = await fetch(url, { cache: "no-cache" }); return r.ok ? await r.json() : null; } catch (e) { return null; }
+  }
+
+  /* ---------- Lightbox ---------- */
+  const lb = $("lightbox"), lbImg = $("lbImg"), lbCap = $("lbCap");
+  let set = [], at = 0, lastFocus = null;
+  function show(i) {
+    at = (i + set.length) % set.length;
+    const it = set[at];
+    lbImg.src = it.src; lbImg.alt = it.alt;
+    lbCap.textContent = "";
+    if (it.caption) lbCap.append(el("span", "h", it.caption));
+    const bits = [it.chapter, fmtTime(parts(it.taken)), set.length > 1 ? `${at + 1} of ${set.length}` : ""].filter(Boolean);
+    lbCap.append(el("small", "", bits.join(" · ")));
+    $("lbPrev").hidden = $("lbNext").hidden = set.length < 2;
+    // warm up the next photo
+    if (set.length > 1) { const n = new Image(); n.src = set[(at + 1) % set.length].src; }
+  }
+  function open(s, i) { set = s; lastFocus = document.activeElement; show(i); lb.classList.add("open"); $("lbClose").focus(); }
+  function close() { lb.classList.remove("open"); lbImg.removeAttribute("src"); if (lastFocus) lastFocus.focus(); }
+  $("lbClose").onclick = close;
+  $("lbPrev").onclick = e => { e.stopPropagation(); show(at - 1); };
+  $("lbNext").onclick = e => { e.stopPropagation(); show(at + 1); };
+  lb.addEventListener("click", e => { if (e.target === lb || e.target.tagName === "FIGURE") close(); });
+  addEventListener("keydown", e => {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") show(at - 1);
+    if (e.key === "ArrowRight") show(at + 1);
+  });
+  let tx = null;
+  lb.addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener("touchend", e => {
+    if (tx == null) return;
+    const dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 50) show(at + (dx < 0 ? 1 : -1));
+  });
+
+  /* ---------- Hero ---------- */
+  function hero(site, data, chapters) {
+    const name = site.name || "Elianna Roci";
+    $("heroName").textContent = name + ".";
+    document.title = "Hello, " + name;
+    if (site.tagline) $("tagline").textContent = site.tagline;
+    const wish = site.wishesUrl || "#", journey = site.journeyUrl || "#";
+    $("wishLink").href = $("wishBtn").href = wish;
+    $("journeyLink").href = journey;
+
+    const b = parts(site.born);
+    const t = /^(\d{1,2}):(\d{2})$/.exec(site.bornTime || "");
+    if (b) $("bornLine").textContent = `Born ${fmtDay(b)}, ${b.y}` + (t ? ` · ${fmtTime({ h: +t[1], mi: +t[2] })}` : "");
+
+    const specs = $("specs");
+    const spec = (label, value, cls) => { const s = el("div", "spec" + (cls ? " " + cls : "")); s.append(el("span", "", label), el("strong", "", value)); specs.append(s); return s; };
+    let ageEl = null;
+    if (b) ageEl = spec("Today she is", "", "age").querySelector("strong");
+    if (t) spec("Born at", fmtTime({ h: +t[1], mi: +t[2] }));
+    if (site.weight) spec("Weight", site.weight);
+    if (site.length) spec("Length", site.length);
+    function age() {
+      if (!ageEl) return;
+      const now = new Date(Date.now() + 8 * 3600e3);   // Manila clock
+      if (t) {
+        const ms = Date.now() - Date.parse(`${site.born}T${t[1].padStart(2, "0")}:${t[2]}:00+08:00`);
+        const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24;
+        ageEl.textContent = ms < 0 ? "On her way" : d ? `${plural(d, "day")}, ${plural(h, "hour")} old` : `${plural(h, "hour")} old`;
+      } else {
+        const d = Math.round((Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) - Date.UTC(b.y, b.mo - 1, b.d)) / 864e5);
+        ageEl.textContent = d <= 0 ? "Born today" : `${plural(d, "day")} old`;
+      }
+    }
+    age(); setInterval(age, 60000);
+
+    // Cover: the photo named in chapters.json ("chapter-id/FILE.jpg"), else the first delivery photo
+    let cover = null;
+    if (site.cover) {
+      const [cid, file] = site.cover.split("/");
+      cover = (data[cid] || []).find(p => p.file === file);
+    }
+    if (!cover) for (const c of chapters) { if ((data[c.id] || []).length) { cover = data[c.id][0]; break; } }
+    if (cover) {
+      const box = $("cover");
+      box.className = "cover";
+      box.textContent = "";
+      const img = new Image(cover.w, cover.h);
+      img.src = cover.src; img.alt = name; img.decoding = "async";
+      img.onclick = () => open([{ ...cover, alt: name, chapter: "" }], 0);
+      box.append(img, el("p", "", `Hello, world 💗`));
+    }
+    const total = chapters.reduce((n, c) => n + (data[c.id] || []).length, 0);
+    $("summary").textContent = total ? `${plural(total, "photo")} across ${plural(chapters.length, "chapter")}` : "";
+  }
+
+  /* ---------- Timeline ---------- */
+  function chapter(c, n, photos) {
+    const sec = el("section", "chapter reveal" + (c.style === "eoann" ? " eoann" : ""));
+    sec.id = c.id;
+    sec.append(el("span", "dot"));
+    const host = c.style === "eoann" ? el("div", "book") : sec;
+    if (host !== sec) sec.append(host);
+
+    const first = photos.map(p => parts(p.taken)).find(Boolean);
+    const date = c.date || (first ? fmtDay(first) : "");
+    const no = el("p", "ch-no", `Chapter ${n}`);
+    if (date) no.append(el("span", "", ` · ${date}`));
+    if (c.style === "eoann") host.append(el("p", "badge", "📷 Photographer: Ate Eoann"));
+    host.append(no);
+    const h2 = el("h2");
+    const m = /^(.*?)(\S+)$/.exec(c.title || "");
+    if (c.style === "eoann" && m) { h2.append(m[1]); h2.append(el("span", "serif", m[2])); } else h2.textContent = c.title || "";
+    host.append(h2);
+    if (c.text) host.append(el("p", "ch-text", c.text));
+    if (photos.length) host.append(el("p", "ch-count", plural(photos.length, "photo")));
+
+    const view = photos.map(p => ({ ...p, chapter: c.title, alt: p.caption || `${c.title}, photo ${photos.indexOf(p) + 1}` }));
+    if (!photos.length) {
+      const s = el("div", "soon");
+      s.append(el("b", "", c.style === "eoann" ? "📷" : "💗"), c.style === "eoann" ? "Ate Eoann's photos are coming soon!" : "Photos coming soon");
+      host.append(s);
+    } else if (c.style === "eoann") {
+      const g = el("div", "snaps");
+      view.forEach((p, i) => {
+        const b = el("button", "snap"); b.type = "button";
+        b.style.setProperty("--tilt", ((((i * 37) % 7) - 3) * .7).toFixed(1) + "deg");
+        b.setAttribute("aria-label", "View " + p.alt);
+        const img = new Image(p.w, p.h); img.src = p.thumb; img.alt = p.alt; img.loading = "lazy"; img.decoding = "async";
+        const cap = el("span", "", p.caption || "");
+        const tm = fmtTime(parts(p.taken));
+        if (tm) cap.append(el("small", "", p.caption ? tm : `📷 ${tm}`));
+        b.append(img, cap);
+        b.onclick = () => open(view, i);
+        g.append(b);
+      });
+      host.append(g);
+    } else {
+      const g = el("div", "grid");
+      view.forEach((p, i) => {
+        const b = el("button", "ph"); b.type = "button";
+        b.style.setProperty("--r", (p.w / p.h).toFixed(4));
+        b.setAttribute("aria-label", "View " + p.alt);
+        const img = new Image(); img.src = p.thumb; img.alt = p.alt; img.loading = "lazy"; img.decoding = "async"; img.className = "wait";
+        const done = () => img.classList.remove("wait");
+        img.addEventListener("load", done, { once: true }); img.addEventListener("error", done, { once: true });
+        b.append(el("i"), img);
+        if (p.caption) b.append(el("span", "c", p.caption));
+        else { const tm = fmtTime(parts(p.taken)); if (tm) b.append(el("span", "t", tm)); }
+        b.onclick = () => open(view, i);
+        g.append(b);
+      });
+      host.append(g);
+    }
+    return sec;
+  }
+
+  function chips(chapters) {
+    const bar = $("chips");
+    chapters.forEach((c, i) => {
+      const a = el("a"); a.href = "#" + c.id;
+      a.append(el("b", "", String(i + 1)), c.title);
+      bar.append(a);
+    });
+    const links = [...bar.children];
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => {
+        if (!e.isIntersecting) return;
+        links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+        const on = bar.querySelector(".on");
+        if (on) bar.scrollTo({ left: on.offsetLeft - 16, behavior: "smooth" });
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    document.querySelectorAll(".chapter").forEach(s => io.observe(s));
+  }
+
+  async function start() {
+    const [cfg, data] = await Promise.all([getJSON("chapters.json"), getJSON("data/photos.json")]);
+    const site = (cfg && cfg.site) || {}, chapters = (cfg && cfg.chapters) || [], photos = data || {};
+    hero(site, photos, chapters);
+    const tl = $("timeline");
+    chapters.forEach((c, i) => tl.append(chapter(c, i + 1, photos[c.id] || [])));
+    chips(chapters);
+    const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); rio.unobserve(e.target); } }), { threshold: .05 });
+    document.querySelectorAll(".reveal").forEach(r => rio.observe(r));
+    if (location.hash.length > 1) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+  }
+  start();
+}
+</script>
+</body>
+</html>

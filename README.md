@@ -1,0 +1,54 @@
+# Hello, Elianna Roci 🎀
+
+Elianna's first days, told as a timeline of chapters, plus a special chapter
+of photos taken by Ate Eoann.
+
+Live page (once GitHub Pages is on): https://meandbhabi.github.io/HelloEliannaRoci/
+
+## Adding photos (from a phone or computer)
+
+1. On github.com open this repo, then the `photos` folder.
+2. Open the chapter's folder:
+
+   | Folder | Chapter |
+   |---|---|
+   | `01-delivery` | The delivery |
+   | `02-day0-room-in` | Day 0 · Room-in and family visits |
+   | `03-meeting-ate-eoann` | First moments with Ate Eoann |
+   | `04-by-ate-eoann` | Through Ate Eoann's eyes (photos she took) |
+   | `05-day2-visits` | Day 2 · Visits |
+   | `06-day3-visits` | Day 3 · Visits |
+   | `07-going-home` | Going home |
+
+3. **Add file → Upload files**, drop the photos in, then **Commit changes**.
+4. About two minutes later the page updates by itself.
+
+Any size works (iPhone HEIC too). The site makes small, fast copies and
+sorts each chapter by the time the photos were taken.
+
+**Privacy:** the website's copies have all photo data removed, including
+location. The original files you upload stay in this repo, though, so if
+the repo is public anyone who digs into it can download them with their
+location tags. If that matters, turn off location for the camera before
+taking photos, or keep sensitive ones out.
+
+## Changing the words
+
+Edit `chapters.json` (pencil icon on github.com):
+
+- `site`: her name, `born` date, `bornTime` (like `"17:42"`), `weight`,
+  `length`, and `cover`, the big photo at the top, written as
+  `"01-delivery/IMG_1234.jpg"`. Leave a value as `""` to hide it.
+- Each chapter: `title`, `date` (leave `""` to use the photos' own date)
+  and `text`.
+- `captions` puts a caption on a photo, by its file name:
+  `"captions": { "IMG_1234.jpg": "First cuddle 💗" }`
+
+To add a chapter (say Day 1), add an entry to `chapters` in the order you
+want it and create a folder `photos/<its id>/` with the photos.
+
+## How it works
+
+`build.py` turns `photos/` and `chapters.json` into the site in `_site/`.
+The workflow in `.github/workflows/pages.yml` runs it on every push and
+publishes the result to GitHub Pages.
