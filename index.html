@@ -159,7 +159,7 @@
   .snap:hover { transform: rotate(0) translateY(-4px) scale(1.02); }
   .snap:focus-visible { outline: 3px solid var(--rose); outline-offset: 4px; }
   .snap img { width: 100%; height: auto; background: #efe4d9; }
-  .snap span { display: block; min-height: 44px; padding: 8px 4px 12px; font-family: var(--hand); font-size: 22px; line-height: 1.1; color: var(--ink); }
+  .snap > span:not(.vwrap) { display: block; min-height: 44px; padding: 8px 4px 12px; font-family: var(--hand); font-size: 22px; line-height: 1.1; color: var(--ink); }
   .snap span small { display: block; font-size: 18px; color: var(--rose); }
   .eoann .soon { border-color: rgba(224,112,142,.5); background: rgba(255,255,255,.6); font-family: var(--hand); font-size: 24px; }
 
@@ -244,6 +244,14 @@
   .lightbox.open { opacity: 1; pointer-events: auto; }
   .lightbox figure { display: flex; flex-direction: column; align-items: center; max-width: calc(100vw - 24px); }
   .lightbox img { max-width: calc(100vw - 24px); max-height: calc(100vh - 150px); border-radius: 12px; box-shadow: 0 30px 100px rgba(0,0,0,.6); }
+  .lightbox video { max-width: calc(100vw - 24px); max-height: calc(100vh - 150px); border-radius: 12px; background: #000; box-shadow: 0 30px 100px rgba(0,0,0,.6); }
+  .lightbox [hidden] { display: none; }
+  /* play badge on video thumbnails */
+  .vbadge { position: absolute; right: 8px; top: 8px; z-index: 2; display: inline-flex; align-items: center; gap: 5px; pointer-events: none;
+            font-size: 12px; font-weight: 700; color: #fff; padding: 4px 9px 4px 7px; border-radius: 980px; font-variant-numeric: tabular-nums;
+            background: rgba(20,13,10,.5); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .vbadge::before { content: ""; width: 0; height: 0; border-style: solid; border-width: 5px 0 5px 8px; border-color: transparent transparent transparent #fff; }
+  .snap .vwrap { position: relative; display: block; }
   .lb-cap { margin-top: 14px; text-align: center; color: #f7ede4; font-size: 16px; line-height: 1.4; max-width: 640px; }
   .lb-cap .h { display: block; font-family: var(--hand); font-size: 26px; }
   .lb-cap small { display: block; margin-top: 4px; font-size: 13px; color: #b9a79a; }
@@ -258,6 +266,8 @@
   .reveal.in { opacity: 1; transform: none; }
 
   @media (max-width: 600px) {
+    .av-count { font-size: 0; }
+    .av-count::after { content: attr(data-short); font-size: 13px; }
     :root { --rowh: 150px; }
     .album { border-radius: 20px; }
     .mosaic { height: 260px; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; }
@@ -331,6 +341,7 @@
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
   <figure>
     <img id="lbImg" alt="">
+    <video id="lbVid" controls playsinline preload="metadata" hidden></video>
     <figcaption class="lb-cap" id="lbCap"></figcaption>
   </figure>
   <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Close">✕</button>
@@ -355,28 +366,44 @@
   const fmtDay = p => `${DAYS[p.dow]}, ${MONTHS[p.mo - 1]} ${p.d}`;
   const fmtTime = p => p && p.h != null ? `${(p.h % 12) || 12}:${String(p.mi).padStart(2, "0")} ${p.h < 12 ? "AM" : "PM"}` : "";
   const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+  // "11 photos", "2 videos", "11 photos and 2 videos"
+  const countOf = list => {
+    const v = list.filter(p => p.video).length, ph = list.length - v;
+    return [ph ? plural(ph, "photo") : "", v ? plural(v, "video") : ""].filter(Boolean).join(" and ") || "0 photos";
+  };
+  const mmss = sec => { sec = Math.round(sec || 0); return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`; };
+  const vbadge = p => el("span", "vbadge", p.duration ? mmss(p.duration) : "Video");
 
   async function getJSON(url) {
     try { const r = await fetch(url, { cache: "no-cache" }); return r.ok ? await r.json() : null; } catch (e) { return null; }
   }
 
   /* ---------- Lightbox ---------- */
-  const lb = $("lightbox"), lbImg = $("lbImg"), lbCap = $("lbCap");
+  const lb = $("lightbox"), lbImg = $("lbImg"), lbVid = $("lbVid"), lbCap = $("lbCap");
+  function stopVideo() { lbVid.pause(); lbVid.removeAttribute("src"); lbVid.removeAttribute("poster"); lbVid.load(); }
   let set = [], at = 0, lastFocus = null;
   function show(i) {
     at = (i + set.length) % set.length;
     const it = set[at];
-    lbImg.src = it.src; lbImg.alt = it.alt;
+    if (it.video) {
+      lbImg.hidden = true; lbImg.removeAttribute("src");
+      lbVid.hidden = false; lbVid.poster = it.src; lbVid.src = it.video;
+      lbVid.setAttribute("aria-label", it.alt);
+      lbVid.play().catch(() => {});   // some phones only start on a tap; the controls are there
+    } else {
+      if (!lbVid.hidden) { stopVideo(); lbVid.hidden = true; }
+      lbImg.hidden = false; lbImg.src = it.src; lbImg.alt = it.alt;
+    }
     lbCap.textContent = "";
     if (it.caption) lbCap.append(el("span", "h", it.caption));
     const bits = [it.chapter, fmtTime(parts(it.taken)), set.length > 1 ? `${at + 1} of ${set.length}` : ""].filter(Boolean);
     lbCap.append(el("small", "", bits.join(" · ")));
     $("lbPrev").hidden = $("lbNext").hidden = set.length < 2;
     // warm up the next photo
-    if (set.length > 1) { const n = new Image(); n.src = set[(at + 1) % set.length].src; }
+    if (set.length > 1) { const nx = set[(at + 1) % set.length]; if (!nx.video) { const n = new Image(); n.src = nx.src; } }
   }
   function open(s, i) { set = s; lastFocus = document.activeElement; show(i); lb.classList.add("open"); $("lbClose").focus(); }
-  function close() { lb.classList.remove("open"); lbImg.removeAttribute("src"); if (lastFocus) lastFocus.focus(); }
+  function close() { lb.classList.remove("open"); lbImg.removeAttribute("src"); stopVideo(); lbVid.hidden = true; if (lastFocus) lastFocus.focus(); }
   $("lbClose").onclick = close;
   $("lbPrev").onclick = e => { e.stopPropagation(); show(at - 1); };
   $("lbNext").onclick = e => { e.stopPropagation(); show(at + 1); };
@@ -388,7 +415,10 @@
     if (e.key === "ArrowRight") show(at + 1);
   });
   let tx = null;
-  lb.addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener("touchstart", e => {
+    tx = e.touches[0].clientX;
+    if (e.target === lbVid && e.touches[0].clientY > lbVid.getBoundingClientRect().bottom - 80) tx = null;   // the seek bar
+  }, { passive: true });
   lb.addEventListener("touchend", e => {
     if (tx == null) return;
     const dx = e.changedTouches[0].clientX - tx; tx = null;
@@ -447,7 +477,7 @@
       box.append(img, el("p", "", `Hello, world 💗`));
     }
     const total = chapters.reduce((n, c) => n + (data[c.id] || []).length, 0);
-    $("summary").textContent = total ? `${plural(total, "photo")} across ${plural(chapters.length, "chapter")}` : "";
+    $("summary").textContent = total ? `${countOf(chapters.flatMap(c => data[c.id] || []))} across ${plural(chapters.length, "chapter")}` : "";
     // a teaser for each special section
     specials.forEach(c => {
       const a = el("a", "special-link", c.style === "eoann" ? "📷 Plus: Ate Eoann's special coverage →" : `✨ Plus: ${c.title} →`);
@@ -500,17 +530,18 @@
     }
     const btn = el("button", "album" + (c.style === "eoann" ? " fan" : ""));
     btn.type = "button";
-    btn.setAttribute("aria-label", `Open the album: ${c.title}, ${plural(photos.length, "photo")}`);
+    btn.setAttribute("aria-label", `Open the album: ${c.title}, ${countOf(photos)}`);
     if (c.style === "eoann") {
       const fan = el("div", "fanbox");
       const pick = view.length >= 3 ? [view[0], view[Math.floor(view.length / 2)], view[view.length - 1]] : view;
-      pick.forEach(p => { const d = el("div", "pol"); d.append(thumbImg(p, true)); fan.append(d); });
+      pick.forEach(p => { const d = el("div", "pol"); d.append(thumbImg(p, true)); if (p.video) d.append(vbadge(p)); fan.append(d); });
       btn.append(fan);
     } else {
       const k = Math.min(5, view.length);
       const mo = el("div", "mosaic m" + k);
       view.slice(0, k).forEach((p, i) => {
         const cell = el("div"); cell.append(thumbImg(p, true));
+        if (p.video) cell.append(vbadge(p));
         const extra = view.length - k;
         // the "+N" goes on the last tile that is visible (phones show 3 tiles)
         if (extra > 0 && i === k - 1) cell.append(el("span", "more", `+${extra}`));
@@ -519,7 +550,7 @@
       btn.append(mo);
     }
     const foot = el("div", "album-foot");
-    foot.append(el("span", "", plural(photos.length, "photo")), el("strong", "", c.style === "eoann" ? "Open Ate Eoann's album →" : "Open album →"));
+    foot.append(el("span", "", countOf(photos)), el("strong", "", c.style === "eoann" ? "Open Ate Eoann's album →" : "Open album →"));
     btn.append(foot);
     btn.onclick = () => openAlbum(c.id, true);
     host.append(btn);
@@ -539,7 +570,8 @@
         const cap = el("span", "", p.caption || "");
         const tm = fmtTime(parts(p.taken));
         if (tm) cap.append(el("small", "", p.caption ? tm : `📷 ${tm}`));
-        b.append(img, cap);
+        if (p.video) { const w = el("span", "vwrap"); w.append(img, vbadge(p)); b.append(w, cap); }
+        else b.append(img, cap);
         b.onclick = () => open(view, i);
         g.append(b);
       });
@@ -554,6 +586,7 @@
       const done = () => img.classList.remove("wait");
       img.addEventListener("load", done, { once: true }); img.addEventListener("error", done, { once: true });
       b.append(el("i"), img);
+      if (p.video) b.append(vbadge(p));
       if (p.caption) b.append(el("span", "c", p.caption));
       else { const tm = fmtTime(parts(p.taken)); if (tm) b.append(el("span", "t", tm)); }
       b.onclick = () => open(view, i);
@@ -569,7 +602,8 @@
     const { c, view } = a;
     av.classList.toggle("eoann", c.style === "eoann");
     $("avTitle").textContent = c.title;
-    $("avCount").textContent = plural(view.length, "photo");
+    $("avCount").textContent = countOf(view);
+    $("avCount").dataset.short = view.some(p => p.video) ? plural(view.length, "item") : plural(view.length, "photo");
     avBody.textContent = "";
     head(avBody, a);
     avBody.append(photosOf(a));

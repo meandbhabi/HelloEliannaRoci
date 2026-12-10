@@ -24,6 +24,14 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pillow pillow-heif
+      - name: Install ffmpeg (for videos)
+        run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Reuse videos encoded in earlier runs
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: videos-${{ hashFiles('photos/**/*.mp4', 'photos/**/*.MP4', 'photos/**/*.mov', 'photos/**/*.MOV', 'photos/**/*.m4v', 'photos/**/*.webm', 'chapters.json') }}
+          restore-keys: videos-
       - run: python build.py
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -26,6 +26,13 @@ Live page (once GitHub Pages is on): https://meandbhabi.github.io/HelloEliannaRo
 Any size works (iPhone HEIC too). The site makes small, fast copies and
 sorts each chapter by the time the photos were taken.
 
+**Videos** go in the same folders as photos (`.mp4`, `.mov`, and so on).
+The site turns each one into a smaller web video with a play badge, and
+it plays in the photo viewer. GitHub's upload page takes files up to
+25 MB each, which is roughly 10 to 20 seconds of phone video; for longer
+clips, send them to Claude or trim them first. A new video adds a minute
+or two to the update.
+
 **Privacy:** the website's copies have all photo data removed, including
 location. The original files you upload stay in this repo, though, so if
 the repo is public anyone who digs into it can download them with their
