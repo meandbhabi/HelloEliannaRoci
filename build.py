@@ -110,6 +110,25 @@ def taken_at(img):
         return ""
 
 
+def dhash(img, n=16):
+    """A 256-bit fingerprint of what a photo looks like, for spotting the same photo
+    uploaded twice (re-saved, resized or renamed). One per quarter turn."""
+    small = img.convert("L").resize((n + 1, n + 1), Image.LANCZOS)
+    out = []
+    for k in range(4):
+        g = small.rotate(90 * k, expand=True)
+        px = g.tobytes()
+        bits = 0
+        for y in range(n):
+            for x in range(n):
+                bits = (bits << 1) | (px[y * (n + 1) + x] > px[y * (n + 1) + x + 1])
+        out.append(bits)
+    return out
+
+
+DUP_BITS = 20   # out of 256: closer than this counts as the same photo
+
+
 def save(img, path, edge, quality):
     im = img.copy()
     im.thumbnail((edge, edge), Image.LANCZOS)
@@ -140,7 +159,7 @@ def main():
         out_dir.mkdir(parents=True, exist_ok=True)
         captions = ch.get("captions") or {}
         turns = ch.get("turn") or {}
-        items, used = [], set()
+        items, used, seen = [], set(), []   # seen: (fingerprints, file name)
         # an album's files: photos/<id>/ in this repo, plus .cache/drive/<id>/ copied from Google Drive by drive_sync.py
         files = []
         for d in (src_dir, ROOT / ".cache" / "drive" / cid):
@@ -179,6 +198,14 @@ def main():
                 with Image.open(f) as raw:
                     taken = taken_at(raw)
                     img = ImageOps.exif_transpose(raw).convert("RGB")
+                fp = dhash(img)
+                best = min(((min(bin(fp[0] ^ o).count("1") for o in ofp), name) for ofp, name in seen), default=(999, ""))
+                if best[0] < DUP_BITS:
+                    print(f"{cid}: skipped {f.name}, the same photo as {best[1]} (difference {best[0]})")
+                    continue
+                if best[0] < 60:
+                    print(f"{cid}: kept {f.name}, similar to {best[1]} (difference {best[0]})")
+                seen.append((fp, f.name))
                 turn = turns.get(f.name, "")   # fix sideways photos without touching the original
                 if turn == "left":
                     img = img.rotate(90, expand=True)
