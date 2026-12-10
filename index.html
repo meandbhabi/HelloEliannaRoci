@@ -684,7 +684,10 @@
 
   async function start() {
     const [cfg, data] = await Promise.all([getJSON("chapters.json"), getJSON("data/photos.json")]);
-    const site = (cfg && cfg.site) || {}, chapters = (cfg && cfg.chapters) || [], specials = (cfg && cfg.specials) || [], photos = data || {};
+    const site = (cfg && cfg.site) || {}, photos = data || {};
+    // chapters with no photos yet stay hidden until their first photo arrives ("showEmpty": true in site shows them)
+    const has = c => site.showEmpty || (photos[c.id] || []).length;
+    const chapters = ((cfg && cfg.chapters) || []).filter(has), specials = ((cfg && cfg.specials) || []).filter(has);
     hero(site, photos, chapters, specials);
     const tl = $("timeline");
     chapters.forEach((c, i) => tl.append(chapter(c, i + 1, photos[c.id] || [])));
