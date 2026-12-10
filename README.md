@@ -5,7 +5,26 @@ of photos taken by Ate Eoann.
 
 Live page (once GitHub Pages is on): https://meandbhabi.github.io/HelloEliannaRoci/
 
-## Adding photos (from a phone or computer)
+## Adding photos from Google Drive (easiest)
+
+Drop photos and videos into the album's subfolder of the Drive folder
+**"Hello Elianna Roci (website photos)"**. Every 15 minutes GitHub checks the
+folder and, if anything is new, changed or deleted, updates the page. To
+update straight away: Actions tab → **Publish the page** → **Run workflow**.
+
+- Each subfolder's name starts with the album id (`01-delivery (The delivery)`).
+  Keep that first word as it is; the rest of the name can be anything.
+- No file-size limit like GitHub's 25 MB, so longer videos are fine.
+- Delete a file in Drive and it leaves the page at the next check.
+- The originals stay private in Drive. The website only has small copies with
+  the photo data (including location) removed.
+
+Set up once: a Google Cloud service account that can read the folder, its JSON
+key in the repo secret `GDRIVE_SERVICE_ACCOUNT`, and the folder shared with the
+account's email as Viewer. The folder id is `drive.folder` in chapters.json.
+See drive_sync.py.
+
+## Adding photos on GitHub (from a phone or computer)
 
 1. On github.com open this repo, then the `photos` folder.
 2. Open the chapter's folder:

@@ -141,7 +141,11 @@ def main():
         captions = ch.get("captions") or {}
         turns = ch.get("turn") or {}
         items, used = [], set()
-        files = sorted(p for p in src_dir.glob("*") if p.is_file() and p.suffix.lower() in EXTS | VIDEO_EXTS) if src_dir.is_dir() else []
+        # an album's files: photos/<id>/ in this repo, plus .cache/drive/<id>/ copied from Google Drive by drive_sync.py
+        files = []
+        for d in (src_dir, ROOT / ".cache" / "drive" / cid):
+            if d.is_dir():
+                files += sorted(p for p in d.glob("*") if p.is_file() and p.suffix.lower() in EXTS | VIDEO_EXTS)
         for f in files:
             stem = re.sub(r"[^\w-]+", "-", f.stem).strip("-").lower() or "photo"
             base, n = stem, 2

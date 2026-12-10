@@ -1,10 +1,14 @@
-# Builds the site from photos/ and chapters.json, then publishes it with GitHub Pages.
-# Runs on every push (for example, after uploading photos on github.com).
+# Builds the site from photos/, the Google Drive folder and chapters.json,
+# then publishes it with GitHub Pages.
+# Runs on every push, every 15 minutes (to pick up new photos in Google Drive),
+# and on demand (Actions tab → Publish the page → Run workflow).
 name: Publish the page
 
 on:
   push:
   workflow_dispatch:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
 
 permissions:
   contents: read
@@ -13,33 +17,66 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      publish: ${{ steps.decide.outputs.publish }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pillow pillow-heif
-      - name: Install ffmpeg (for videos)
-        run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
-      - name: Reuse videos encoded in earlier runs
-        uses: actions/cache@v4
+      - run: pip install pillow pillow-heif google-auth requests
+
+      - name: Restore Drive copies and encoded videos from earlier runs
+        id: restore
+        uses: actions/cache/restore@v4
         with:
           path: .cache
-          key: videos-${{ hashFiles('photos/**/*.mp4', 'photos/**/*.MP4', 'photos/**/*.mov', 'photos/**/*.MOV', 'photos/**/*.m4v', 'photos/**/*.webm', 'chapters.json') }}
-          restore-keys: videos-
-      - run: python build.py
-      - uses: actions/upload-pages-artifact@v3
+          key: media-${{ github.run_id }}
+          restore-keys: media-
+
+      - name: Copy new photos and videos from Google Drive
+        id: drive
+        env:
+          GDRIVE_SERVICE_ACCOUNT: ${{ secrets.GDRIVE_SERVICE_ACCOUNT }}
+        run: python drive_sync.py
+
+      - name: Decide whether to publish
+        id: decide
+        # a scheduled run only publishes when something in Drive changed
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ] || [ "${{ steps.drive.outputs.changed }}" = "true" ]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            echo "Nothing new in Google Drive."
+          fi
+
+      - name: Install ffmpeg (for videos)
+        if: steps.decide.outputs.publish == 'true'
+        run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - if: steps.decide.outputs.publish == 'true'
+        run: python build.py
+
+      - name: Keep Drive copies and encoded videos for the next run
+        if: steps.decide.outputs.publish == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .cache
+          key: media-${{ github.run_id }}
+
+      - if: steps.decide.outputs.publish == 'true'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
   deploy:
     needs: build
-    if: github.ref_name == github.event.repository.default_branch
+    if: needs.build.outputs.publish == 'true' && github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     environment:
       name: github-pages
