@@ -50,6 +50,8 @@ def save(img, path, edge, quality):
 def main():
     cfg = json.loads((ROOT / "chapters.json").read_text(encoding="utf-8"))
     chapters = cfg.get("chapters", []) + cfg.get("specials", [])   # specials sit outside the timeline
+    if (ROOT / "photos" / "cover").is_dir():   # photos/cover/ holds the top photo when it is in no album
+        chapters.append({"id": "cover"})
     if OUT.exists():
         shutil.rmtree(OUT)
     (OUT / "data").mkdir(parents=True)

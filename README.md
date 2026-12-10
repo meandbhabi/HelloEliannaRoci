@@ -39,6 +39,8 @@ Edit `chapters.json` (pencil icon on github.com):
 - `site`: her name, `born` date, `bornTime` (like `"17:42"`), `weight`,
   `length`, and `cover`, the big photo at the top, written as
   `"01-delivery/IMG_1234.jpg"`. Leave a value as `""` to hide it.
+  A cover photo that belongs in no album goes in `photos/cover/`, written as
+  `"cover/IMG_1234.jpg"`.
 - Each chapter: `title`, `date` (leave `""` to use the photos' own date)
   and `text`.
 - `captions` puts a caption on a photo, by its file name:
